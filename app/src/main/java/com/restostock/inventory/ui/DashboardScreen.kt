@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -185,7 +186,7 @@ private fun AddItemDialog(
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = categoryExpanded) },
                         modifier = Modifier.fillMaxWidth().menuAnchor()
                     )
-                    androidx.compose.material3.ExposedDropdownMenu(expanded = categoryExpanded, onDismissRequest = { categoryExpanded = false }) {
+                    DropdownMenu(expanded = categoryExpanded, onDismissRequest = { categoryExpanded = false }) {
                         CATEGORIES.forEach {
                             DropdownMenuItem(text = { Text(it) }, onClick = { category = it; categoryExpanded = false })
                         }
@@ -202,7 +203,7 @@ private fun AddItemDialog(
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitExpanded) },
                         modifier = Modifier.fillMaxWidth().menuAnchor()
                     )
-                    androidx.compose.material3.ExposedDropdownMenu(expanded = unitExpanded, onDismissRequest = { unitExpanded = false }) {
+                    DropdownMenu(expanded = unitExpanded, onDismissRequest = { unitExpanded = false }) {
                         UNITS.forEach {
                             DropdownMenuItem(text = { Text(it) }, onClick = { unit = it; unitExpanded = false })
                         }
